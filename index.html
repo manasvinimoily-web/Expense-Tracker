@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body
+        {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #ede9fe;
+        }
+        #container
+        {
+            background-color: lightblue;
+            width: 70vw;
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 30px;
+            border-radius: 22px;
+
+            display: grid;
+            grid-template-columns: repeat(5,1fr);
+            grid-template-rows: repeat(5,auto);
+            gap: 20px;
+        }
+        h1 , #total
+        {
+            grid-column: 1/6;
+            text-align: center;
+            color: #4c1d95;
+
+            background-color: violet;
+            padding: 15px;
+            border-radius: 20px;
+        }
+        #total
+        {
+            font-size: 22px;
+            font-weight: bold;
+            padding: 20px;
+        }
+        #add
+        {
+            background-color: white;
+            padding: 20px;
+            border-radius: 18px;
+            grid-column: 1/3;
+        }
+        input , button
+        {
+            width: 95%;
+            padding: 12px;
+            margin-top: 10px;
+            font-size: 16px;
+            border-radius: 12px;
+            border: 0 ;
+        }
+        input
+        {
+            width: 90%;
+            background-color: #f3f4f6;
+            outline: 0;
+        }
+        button
+        {
+            background-color: #aa71ff;
+            color: white;
+            font-weight: bold;
+        }
+        #list
+        {
+            background-color: white;
+            padding: 20px;
+            border-radius: 18px;
+            grid-column: 3/6;
+        }
+        ul
+        {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+        li
+        {
+            background-color: #f5f3ff;
+            padding: 10px 14px;
+            margin: 15px 0px;
+            border-radius: 12px;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="container">
+        <h1> Expense Tracker</h1>
+        <div id="total">
+            Total Expense : ₹ 0
+        </div>
+        <div id="add">
+            <h3>Add Expense</h3>
+            <input type="text" id="text" placeholder="Expense name"/>
+            <input type="number" id="number" placeholder="Amount"/>
+            <button onclick="add()">Add Expense</button>
+        </div>
+        <div id="list">
+            <h3>Expense List</h3>
+            <ul id="father">
+
+            </ul>
+        </div>
+
+    </div>
+    <script>
+        let expense = [];
+        let total =0;
+        function add()
+        {
+            let name = document.getElementById("text").value;
+            let amount = Number(document.getElementById("number").value);
+            total = total + amount;
+            expense.push(name+"-"+amount);
+            show();
+            document.getElementById("text").value = "";
+            document.getElementById("number").value = "";
+        }
+        function show()
+        {
+            let ul = document.getElementById("father");
+            ul.innerHTML = "";
+            for(let i=0; i<expense.length; i++)
+            {
+                let li = document.createElement("li");
+                li.innerText = expense[i];
+                ul.appendChild(li);
+            }
+            totalDiv = document.getElementById("total");
+            totalDiv.innerText = "Total Expense ; ₹ "+total;
+        }
+    </script>
+</body>
+</html>
